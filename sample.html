@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Border Image Variations with Transforms</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+      gap: 40px;
+      padding: 20px;
+    }
+    .box {
+      width: 200px;
+      height: 150px;
+      padding: 20px;
+      border-width: 20px;
+      border-style: solid;
+      border-image-source: url('https://www.w3schools.com/cssref/border.png');
+      border-image-slice: 30;
+      text-align: center;
+      font-weight: bold;
+      background-color: #fff;
+      transition: transform 0.5s;
+    }
+    .stretch:hover {
+      transform: scale(1.2);
+    }
+    .repeat:hover {
+      transform: rotate(15deg);
+    }
+    .round:hover {
+      transform: skew(10deg, 10deg);
+    }
+    .space:hover {
+      transform: translateY(-10px);
+    }
+  </style>
+</head>
+<body>
+  <div class="box stretch">Stretch (Scale)</div>
+  <div class="box repeat">Repeat (Rotate)</div>
+  <div class="box round">Round (Skew)</div>
+  <div class="box space">Space (Translate)</div>
+</body>
+</html>

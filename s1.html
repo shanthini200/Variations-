@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Border Image Variations with CSS Animations</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+      gap: 20px;
+    }
+    .box {
+      width: 200px;
+      height: 150px;
+      padding: 20px;
+      border-width: 20px;
+      border-style: solid;
+      border-image-source: url('https://www.w3schools.com/cssref/border.png');
+      border-image-slice: 30;
+      text-align: center;
+      font-weight: bold;
+      background-color: #fff;
+      animation-duration: 3s;
+      animation-iteration-count: infinite;
+    }
+    @keyframes scaleEffect {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    @keyframes rotateEffect {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(15deg); }
+    }
+    @keyframes skewEffect {
+      0%, 100% { transform: skew(0deg, 0deg); }
+      50% { transform: skew(10deg, 10deg); }
+    }
+    @keyframes translateEffect {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .stretch {
+      animation-name: scaleEffect;
+    }
+    .repeat {
+      animation-name: rotateEffect;
+    }
+    .round {
+      animation-name: skewEffect;
+    }
+    .space {
+      animation-name: translateEffect;
+    }
+  </style>
+</head>
+<body>
+  <div class="box stretch">Stretch (Scale Animation)</div>
+  <div class="box repeat">Repeat (Rotate Animation)</div>
+  <div class="box round">Round (Skew Animation)</div>
+  <div class="box space">Space (Translate Animation)</div>
+</body>
+</html>
